@@ -82,7 +82,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_575rl")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wxpke"]
-size = Vector3(0.31386948, 0.20958138, 0.17152405)
+size = Vector3(0.20122099, 0.1264174, 0.17152405)
 
 [sub_resource type="Resource" id="Resource_ojxnt"]
 script = ExtResource("3_niacl")
@@ -102,7 +102,7 @@ metadata/_custom_type_script = "uid://l425ibqu6anc"
 collision_layer = 8
 
 [node name="lamp" type="Node3D" parent="." unique_id=363581303]
-transform = Transform3D(-2.6226834e-08, 0, 0.6, 0, 0.6, 0, -0.6, 0, -2.6226834e-08, 1.9564002e-09, -0.054095417, 0.044757217)
+transform = Transform3D(-1.5298985e-08, 0, 0.35, 0, 0.35, 0, -0.35, 0, -1.5298985e-08, 1.9564002e-09, -0.054095417, 0.044757217)
 
 [node name="Cilindro" type="MeshInstance3D" parent="lamp" unique_id=1605986980]
 transform = Transform3D(0, -0.80985814, 0, 0.80985814, 0, 0, 0, 0, 0.80985814, 0.25588349, 0.03084232, -0.02917706)
@@ -114,7 +114,7 @@ transform = Transform3D(0.25, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0.0110088615, -
 mesh = SubResource("ArrayMesh_el7a1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=720759990]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.010343149, -0.037537605, 0.001977921)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.010343148, -0.041318327, 0.02890706)
 shape = SubResource("BoxShape3D_wxpke")
 
 [node name="InteractionComponent" parent="." unique_id=881712920 node_paths=PackedStringArray("collectable_ref") instance=ExtResource("1_e5hxc")]

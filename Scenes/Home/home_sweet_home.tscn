@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d3e0lkeryuwp5" path="res://Entities/Items/Collectables/LigthsEmissors/Lamp2/lamp2.tscn" id="5_8qgm0"]
 [ext_resource type="PackedScene" uid="uid://dj5g7egpx7oca" path="res://UI/Pause/pause.tscn" id="6_mbm1g"]
 [ext_resource type="PackedScene" uid="uid://bpm6kk4guoi01" path="res://Entities/Items/Collectables/key.tscn" id="6_rq7db"]
+[ext_resource type="PackedScene" uid="uid://xplx2wo1is2p" path="res://Scenes/room/forniture/f_room/forniture.tscn" id="8_u5biu"]
 
 [sub_resource type="Environment" id="Environment_p4gms"]
 background_mode = 1
@@ -50,7 +51,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27449512, 0, 0.70490885)
 shape = SubResource("BoxShape3D_b20ek")
 
 [node name="Key" parent="." unique_id=76621192 instance=ExtResource("6_rq7db")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.868116, 0.4179368, 3.7761154)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.454832, 1.3045795, 2.353848)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=728388377]
 transform = Transform3D(-0.5457364, 0, -0.8379569, 0, 1, 0, 0.8379569, 0, -0.5457364, -16.119549, 2.1128597, 3.7072966)
@@ -70,5 +71,8 @@ visible = false
 
 [node name="PuseMenu" parent="." unique_id=1942602342 instance=ExtResource("6_mbm1g")]
 visible = false
+
+[node name="furniture" parent="." unique_id=1154381111 instance=ExtResource("8_u5biu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.259079, 0.24182886, 2.4909618)
 
 [connection signal="body_entered" from="teste/Area3D" to="teste/Area3D" method="_on_body_entered"]

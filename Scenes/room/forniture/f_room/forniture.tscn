@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://xplx2wo1is2p"]
+
+[ext_resource type="PackedScene" uid="uid://b4tf8k8h74s8e" path="res://Scenes/room/forniture/f_room/furniture.glb" id="1_2r7dl"]
+[ext_resource type="Shader" uid="uid://dn2wf012kfp64" path="res://Assets/Shaders/object_ps1_shader.gdshader" id="2_6ld1h"]
+[ext_resource type="PackedScene" uid="uid://v5bpdc5qesj" path="res://Entities/Player/Interaction/interaction_component.tscn" id="2_rws5v"]
+[ext_resource type="Texture2D" uid="uid://ppe88ci23e7c" path="res://Scenes/room/furniture_wood_forniture.png_2.png" id="3_6ld1h"]
+[ext_resource type="Script" uid="uid://dwt5nxloitgfq" path="res://Entities/Player/Interaction/InteractableScripts/drawer_interaction.gd" id="3_rws5v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slvv8"]
+render_priority = 0
+shader = ExtResource("2_6ld1h")
+shader_parameter/u_jitter_resolution = 128.0
+shader_parameter/u_affine_intensity = 0.250000011875
+shader_parameter/u_affine_z_bias = 0.0005
+shader_parameter/u_jitter_shadows = false
+shader_parameter/texture_albedo = ExtResource("3_6ld1h")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qsnwr"]
+size = Vector3(0.25, 0.1, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ld1h"]
+size = Vector3(0.7, 0.1, 0.35)
+
+[node name="furniture" unique_id=1154381111 instance=ExtResource("1_2r7dl")]
+
+[node name="Base" parent="." index="0" unique_id=2050800295]
+surface_material_override/0 = SubResource("ShaderMaterial_slvv8")
+
+[node name="gaveta 1" parent="." index="1" unique_id=176113069]
+surface_material_override/0 = SubResource("ShaderMaterial_slvv8")
+
+[node name="StaticBody3D" parent="gaveta 1" index="0" unique_id=499180564]
+collision_layer = 8
+collision_mask = 0
+
+[node name="SnapPoint" type="Marker3D" parent="gaveta 1/StaticBody3D" index="1" unique_id=131734136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038492262, 0.024420872)
+
+[node name="SnapArea" type="Area3D" parent="gaveta 1/StaticBody3D" index="2" unique_id=109594890 groups=["drawer_snap_areas"]]
+collision_mask = 8
+
+[node name="AreaCollisionShape" type="CollisionShape3D" parent="gaveta 1/StaticBody3D/SnapArea" index="0" unique_id=2056876318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02385199, 0)
+shape = SubResource("BoxShape3D_qsnwr")
+
+[node name="InteractionComponent" parent="gaveta 1/StaticBody3D" index="3" unique_id=881712920 node_paths=PackedStringArray("drawer_ref", "snap_area", "snap_point") instance=ExtResource("2_rws5v")]
+script = ExtResource("3_rws5v")
+drawer_ref = NodePath("../..")
+hover_label = "Abrir"
+locked_label = "Trancada"
+open_label = "Abrir"
+close_label = "Fechar"
+open_distance = 0.3
+tween_duration = 0.5
+open_axis = Vector3(0, 0, 1)
+start_open = false
+snap_area = NodePath("../SnapArea")
+snap_point = NodePath("../SnapPoint")
+snap_duration = 0.25
+
+[node name="gaveta 2" parent="." index="2" unique_id=1819211509]
+surface_material_override/0 = SubResource("ShaderMaterial_slvv8")
+
+[node name="StaticBody3D" parent="gaveta 2" index="0" unique_id=717763730]
+collision_layer = 8
+collision_mask = 0
+
+[node name="SnapPoint" type="Marker3D" parent="gaveta 2/StaticBody3D" index="1" unique_id=516599847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038492262, 0.024420872)
+
+[node name="SnapArea" type="Area3D" parent="gaveta 2/StaticBody3D" index="2" unique_id=349253174]
+collision_mask = 8
+
+[node name="AreaCollisionShape" type="CollisionShape3D" parent="gaveta 2/StaticBody3D/SnapArea" index="0" unique_id=1314576775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02385199, 0)
+shape = SubResource("BoxShape3D_qsnwr")
+
+[node name="InteractionComponent" parent="gaveta 2/StaticBody3D" index="3" unique_id=856023469 node_paths=PackedStringArray("drawer_ref", "snap_area", "snap_point") instance=ExtResource("2_rws5v")]
+script = ExtResource("3_rws5v")
+drawer_ref = NodePath("../..")
+hover_label = "Abrir"
+locked_label = "Trancada"
+open_label = "Abrir"
+close_label = "Fechar"
+open_distance = 0.3
+tween_duration = 0.5
+open_axis = Vector3(0, 0, 1)
+start_open = false
+snap_area = NodePath("../SnapArea")
+snap_point = NodePath("../SnapPoint")
+snap_duration = 0.25
+
+[node name="gaveta 3" parent="." index="3" unique_id=136273983]
+surface_material_override/0 = SubResource("ShaderMaterial_slvv8")
+
+[node name="StaticBody3D" parent="gaveta 3" index="0" unique_id=1694227248]
+collision_layer = 8
+collision_mask = 0
+
+[node name="SnapPoint" type="Marker3D" parent="gaveta 3/StaticBody3D" index="1" unique_id=1408781521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038492262, 0.024420872)
+
+[node name="SnapArea" type="Area3D" parent="gaveta 3/StaticBody3D" index="2" unique_id=306692751 groups=["drawer_snap_areas"]]
+collision_mask = 8
+
+[node name="AreaCollisionShape" type="CollisionShape3D" parent="gaveta 3/StaticBody3D/SnapArea" index="0" unique_id=261695136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02385199, 0)
+shape = SubResource("BoxShape3D_6ld1h")
+
+[node name="InteractionComponent" parent="gaveta 3/StaticBody3D" index="3" unique_id=253256385 node_paths=PackedStringArray("drawer_ref", "snap_area", "snap_point") instance=ExtResource("2_rws5v")]
+script = ExtResource("3_rws5v")
+drawer_ref = NodePath("../..")
+hover_label = "Abrir"
+locked_label = "Trancada"
+open_label = "Abrir"
+close_label = "Fechar"
+open_distance = 0.3
+tween_duration = 0.5
+open_axis = Vector3(0, 0, 1)
+start_open = false
+snap_area = NodePath("../SnapArea")
+snap_point = NodePath("../SnapPoint")
+snap_duration = 0.25
+
+[node name="gaveta 4" parent="." index="4" unique_id=291394126]
+surface_material_override/0 = SubResource("ShaderMaterial_slvv8")
+
+[node name="StaticBody3D" parent="gaveta 4" index="0" unique_id=126433483]
+collision_layer = 8
+collision_mask = 0
+
+[node name="SnapPoint" type="Marker3D" parent="gaveta 4/StaticBody3D" index="1" unique_id=727445468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038492262, 0.024420872)
+
+[node name="SnapArea" type="Area3D" parent="gaveta 4/StaticBody3D" index="2" unique_id=499562119 groups=["drawer_snap_areas"]]
+collision_mask = 8
+
+[node name="AreaCollisionShape" type="CollisionShape3D" parent="gaveta 4/StaticBody3D/SnapArea" index="0" unique_id=1126254346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02385199, 0)
+shape = SubResource("BoxShape3D_6ld1h")
+
+[node name="InteractionComponent" parent="gaveta 4/StaticBody3D" index="3" unique_id=1089842930 node_paths=PackedStringArray("drawer_ref", "snap_area", "snap_point") instance=ExtResource("2_rws5v")]
+script = ExtResource("3_rws5v")
+drawer_ref = NodePath("../..")
+hover_label = "Abrir"
+locked_label = "Trancada"
+open_label = "Abrir"
+close_label = "Fechar"
+open_distance = 0.3
+tween_duration = 0.5
+open_axis = Vector3(0, 0, 1)
+start_open = false
+snap_area = NodePath("../SnapArea")
+snap_point = NodePath("../SnapPoint")
+snap_duration = 0.25
+
+[node name="gaveta 5" parent="." index="5" unique_id=828528708]
+surface_material_override/0 = SubResource("ShaderMaterial_slvv8")
+
+[node name="StaticBody3D" parent="gaveta 5" index="0" unique_id=1115504852]
+collision_layer = 8
+collision_mask = 0
+
+[node name="SnapPoint" type="Marker3D" parent="gaveta 5/StaticBody3D" index="1" unique_id=218140727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038492247, 0.024420872)
+
+[node name="SnapArea" type="Area3D" parent="gaveta 5/StaticBody3D" index="2" unique_id=287782275 groups=["drawer_snap_areas"]]
+collision_mask = 8
+
+[node name="AreaCollisionShape" type="CollisionShape3D" parent="gaveta 5/StaticBody3D/SnapArea" index="0" unique_id=1366515191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02385199, 0)
+shape = SubResource("BoxShape3D_6ld1h")
+
+[node name="InteractionComponent" parent="gaveta 5/StaticBody3D" index="3" unique_id=1054185999 node_paths=PackedStringArray("drawer_ref", "snap_area", "snap_point") instance=ExtResource("2_rws5v")]
+script = ExtResource("3_rws5v")
+drawer_ref = NodePath("../..")
+hover_label = "Abrir"
+locked_label = "Trancada"
+open_label = "Abrir"
+close_label = "Fechar"
+open_distance = 0.3
+tween_duration = 0.5
+open_axis = Vector3(0, 0, 1)
+start_open = false
+snap_area = NodePath("../SnapArea")
+snap_point = NodePath("../SnapPoint")
+snap_duration = 0.25
+
+[node name="Backup" type="Node" parent="." index="6" unique_id=430598476]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Backup" index="0" unique_id=714188801]
+visible = false
+
+[node name="SnapPoint" type="Marker3D" parent="Backup/StaticBody3D" index="0" unique_id=81531903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02166158, 0.024420872)
+visible = false
+
+[node name="SnapArea" type="Area3D" parent="Backup/StaticBody3D" index="1" unique_id=673034548]
+visible = false
+
+[node name="AreaCollisionShape" type="CollisionShape3D" parent="Backup/StaticBody3D/SnapArea" index="0" unique_id=2071986353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02385199, 0)
+visible = false
+shape = SubResource("BoxShape3D_qsnwr")
+
+[node name="InteractionComponent" parent="Backup/StaticBody3D" index="2" unique_id=390566131 instance=ExtResource("2_rws5v")]

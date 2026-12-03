@@ -54,6 +54,7 @@ import/custom_font="uid://de4qdcjkcxdjq"
 wood_floor=""
 player=""
 grass_floor=""
+drawer_snap_areas=""
 
 [gui]
 
@@ -194,6 +195,10 @@ sensors/enable_gravity=true
 3d_physics/layer_2="player"
 3d_physics/layer_4="items"
 3d_physics/layer_5="doors"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
 
 [rendering]
 

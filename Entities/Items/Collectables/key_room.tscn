@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bvjmc342tewp0"]
+
+[ext_resource type="PackedScene" uid="uid://v5bpdc5qesj" path="res://Entities/Player/Interaction/interaction_component.tscn" id="1_agobs"]
+[ext_resource type="Script" uid="uid://blnb5u2ckvmon" path="res://Entities/Player/Interaction/InteractableScripts/collectable_interaction_component.gd" id="2_0in5x"]
+[ext_resource type="Script" uid="uid://dgxufe02u4jc4" path="res://Entities/Player/Inventory/Actions/equipable_action.gd" id="3_fr8hx"]
+[ext_resource type="Script" uid="uid://l425ibqu6anc" path="res://Entities/Player/Inventory/item_data.gd" id="4_601rx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0in5x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcj4k"]
+margin = 10.0
+size = Vector3(0.031172365, 0.11160693, 0.02882129)
+
+[sub_resource type="Resource" id="Resource_qsnwr"]
+script = ExtResource("3_fr8hx")
+one_time_use = true
+metadata/_custom_type_script = "uid://dgxufe02u4jc4"
+
+[sub_resource type="Resource" id="Resource_rcj4k"]
+script = ExtResource("4_601rx")
+id = &"key_fr"
+name = "Key"
+description = "..."
+action_data = SubResource("Resource_qsnwr")
+world_scene_path = "uid://bvjmc342tewp0"
+hand_scene_path = "uid://jr5srp6obsvy"
+metadata/_custom_type_script = "uid://l425ibqu6anc"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0in5x"]
+albedo_color = Color(6.079318, 6.2916393, 0, 1)
+roughness = 0.0
+emission_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qsnwr"]
+material = SubResource("StandardMaterial3D_0in5x")
+radius = 0.01
+height = 0.1
+
+[node name="KeyRoom" type="RigidBody3D" unique_id=50145357]
+collision_layer = 8
+collision_mask = 9
+physics_material_override = SubResource("PhysicsMaterial_0in5x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1486988813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005880147, -0.0015779482, 0.0015142262)
+shape = SubResource("BoxShape3D_rcj4k")
+
+[node name="InteractionComponent" parent="." unique_id=881712920 node_paths=PackedStringArray("collectable_ref") instance=ExtResource("1_agobs")]
+script = ExtResource("2_0in5x")
+collectable_ref = NodePath("..")
+item_data = SubResource("Resource_rcj4k")
+can_collect = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=716550318]
+mesh = SubResource("CapsuleMesh_qsnwr")

@@ -13,9 +13,8 @@ material = SubResource("StandardMaterial3D_8r45a")
 radius = 0.01
 height = 0.1
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nupns"]
-radius = 0.01
-height = 0.1
+[sub_resource type="BoxShape3D" id="BoxShape3D_mcere"]
+size = Vector3(0.084732056, 0.14654541, 0.17482758)
 
 [sub_resource type="Resource" id="Resource_udd12"]
 script = ExtResource("3_udd12")
@@ -24,28 +23,29 @@ metadata/_custom_type_script = "uid://dgxufe02u4jc4"
 
 [sub_resource type="Resource" id="Resource_je38n"]
 script = ExtResource("4_je38n")
-id = &"key_teste"
-name = "Key 2"
+id = &"key_fr"
+name = "Chave da gaveta"
 description = "Just a key that open a door, i mean"
 action_data = SubResource("Resource_udd12")
 world_scene_path = "uid://bpm6kk4guoi01"
 hand_scene_path = "uid://x8y0vot1v657"
 metadata/_custom_type_script = "uid://l425ibqu6anc"
 
-[node name="Key" type="Node3D" unique_id=1694274916]
-
-[node name="KeyRigidBody" type="RigidBody3D" parent="." unique_id=1284994424]
+[node name="Key" type="RigidBody3D" unique_id=2054406125]
 collision_layer = 8
+
+[node name="KeyRigidBody" type="Node3D" parent="." unique_id=1381621029]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="KeyRigidBody" unique_id=327019452]
 mesh = SubResource("CapsuleMesh_nupns")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyRigidBody" unique_id=720759990]
-shape = SubResource("CapsuleShape3D_nupns")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=720759990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001914978, 0.012481689, -0.033390045)
+shape = SubResource("BoxShape3D_mcere")
 
-[node name="InteractionComponent" parent="KeyRigidBody" unique_id=881712920 node_paths=PackedStringArray("collectable_ref") instance=ExtResource("1_8r45a")]
+[node name="InteractionComponent" parent="." unique_id=881712920 node_paths=PackedStringArray("collectable_ref") instance=ExtResource("1_8r45a")]
 script = ExtResource("2_2bbki")
 collectable_ref = NodePath("..")
 item_data = SubResource("Resource_je38n")
 can_collect = true
-hover_label = "Chave2"
+hover_label = "Chave da gaveta"

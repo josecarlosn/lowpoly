@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://jr5srp6obsvy"]
+
+[ext_resource type="PackedScene" uid="uid://v5bpdc5qesj" path="res://Entities/Player/Interaction/interaction_component.tscn" id="1_jb4ok"]
+[ext_resource type="Script" uid="uid://blnb5u2ckvmon" path="res://Entities/Player/Interaction/InteractableScripts/collectable_interaction_component.gd" id="2_tfuya"]
+[ext_resource type="Script" uid="uid://dgxufe02u4jc4" path="res://Entities/Player/Inventory/Actions/equipable_action.gd" id="3_d24g4"]
+[ext_resource type="Script" uid="uid://l425ibqu6anc" path="res://Entities/Player/Inventory/item_data.gd" id="4_4kalm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcj4k"]
+size = Vector3(0.019451141, 0.05241394, 0.021240234)
+
+[sub_resource type="Resource" id="Resource_qsnwr"]
+script = ExtResource("3_d24g4")
+one_time_use = true
+metadata/_custom_type_script = "uid://dgxufe02u4jc4"
+
+[sub_resource type="Resource" id="Resource_rcj4k"]
+script = ExtResource("4_4kalm")
+id = &"key_fr"
+name = "Key"
+description = "..."
+action_data = SubResource("Resource_qsnwr")
+world_scene_path = "uid://bvjmc342tewp0"
+metadata/_custom_type_script = "uid://l425ibqu6anc"
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qsnwr"]
+radius = 0.005
+height = 0.05
+
+[node name="KeyRoom" type="StaticBody3D" unique_id=1156361431]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1486988813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0019286871, 0.002632141, -0.0008368492)
+shape = SubResource("BoxShape3D_rcj4k")
+
+[node name="InteractionComponent" parent="." unique_id=881712920 node_paths=PackedStringArray("collectable_ref") instance=ExtResource("1_jb4ok")]
+script = ExtResource("2_tfuya")
+collectable_ref = NodePath("..")
+item_data = SubResource("Resource_rcj4k")
+can_collect = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=716550318]
+mesh = SubResource("CapsuleMesh_qsnwr")

@@ -1,4 +1,3 @@
-
 extends Node
 
 const LABEL_MESSAGE_DURATION: float = 3.0
@@ -87,7 +86,6 @@ func _physics_process(delta: float) -> void:
 	var action_controller := _get_item_action_controller()
 	var potential_object: Object = _get_closest_collider()
 
-
 	if not potential_object is Node:
 		_clear_interaction()
 		return
@@ -155,7 +153,11 @@ func _physics_process(delta: float) -> void:
 		):
 			interact_component.interact()
 
-			if not interact_component.interact_label.is_empty():
+			# ÚNICA ALTERAÇÃO: gavetas não ativam mensagem temporária.
+			if (
+				not interact_component.interact_label.is_empty()
+				and not interact_component is DrawerInteraction
+			):
 				_show_temporary_message(interact_component.interact_label)
 
 			if interact_component.has_method("hold_interact"):
