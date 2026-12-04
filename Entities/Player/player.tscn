@@ -36,7 +36,10 @@ radius = 0.035
 
 [sub_resource type="LabelSettings" id="LabelSettings_vskfa"]
 line_spacing = 0.0
-font_size = 24
+font_size = 18
+font_color = Color(1, 0.9254902, 1, 1)
+outline_size = 3
+outline_color = Color(0.08855983, 0.08855995, 0.0885599, 1)
 shadow_color = Color(0.11372549, 0.11372549, 0.11372549, 0.41960785)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_vskfa"]

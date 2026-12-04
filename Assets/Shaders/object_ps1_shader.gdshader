@@ -29,6 +29,15 @@ uniform float normal_scale : hint_range(0.0, 1.0) = 1.0;
 uniform vec2 uv_scale = vec2(1.0, 1.0);
 uniform vec2 uv_offset = vec2(0.0, 0.0);
 
+// [NOVO] ==========================================
+// [NOVO] UNIFORMS DE EMISSÃO
+// [NOVO] ==========================================
+group_uniforms Emission;
+
+uniform sampler2D texture_emission : source_color, filter_nearest, repeat_enable;
+uniform vec4 emission : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float emission_energy : hint_range(0.0, 16.0, 0.01) = 1.0;
+
 
 // ==========================================
 // VARYINGS
@@ -161,4 +170,13 @@ void fragment() {
 
     NORMAL_MAP = texture(texture_normal, actual_uv).rgb;
     NORMAL_MAP_DEPTH = normal_scale;
+
+    // [NOVO] ==================================
+    // [NOVO] EMISSÃO
+    // [NOVO] ==================================
+
+    // [NOVO] Usa o mesmo actual_uv, então a emissão também
+    // [NOVO] sofre o efeito de textura afim do PS1.
+    vec3 emission_tex = texture(texture_emission, actual_uv).rgb;
+    EMISSION = emission_tex * emission.rgb * emission_energy;
 }

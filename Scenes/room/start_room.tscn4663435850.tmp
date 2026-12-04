@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bv8lw7jwuxyd5"]
+
+[ext_resource type="PackedScene" uid="uid://dj5g7egpx7oca" path="res://UI/Pause/pause.tscn" id="1_0h4c5"]
+[ext_resource type="PackedScene" uid="uid://veyh7d22gtwc" path="res://Scenes/room/door/door.tscn" id="1_hkybj"]
+[ext_resource type="PackedScene" uid="uid://dfwa8s142k461" path="res://Scenes/frames/frame.tscn" id="1_isrko"]
+[ext_resource type="PackedScene" uid="uid://b3efs8ifbmvv2" path="res://Entities/Player/player.tscn" id="1_puwco"]
+[ext_resource type="PackedScene" uid="uid://bkc1ju50eqte1" path="res://Scenes/snow_particles.tscn" id="1_vtjtv"]
+[ext_resource type="PackedScene" uid="uid://0636mce2j4g3" path="res://Scenes/room/room_structure.tscn" id="2_0h4c5"]
+[ext_resource type="PackedScene" uid="uid://xplx2wo1is2p" path="res://Scenes/room/forniture/f_room/forniture.tscn" id="7_vtjtv"]
+[ext_resource type="PackedScene" uid="uid://bvjmc342tewp0" path="res://Entities/Items/Collectables/key_room.tscn" id="9_a8mxe"]
+[ext_resource type="PackedScene" uid="uid://tprojoiwtpi" path="res://Entities/Items/Collectables/LigthsEmissors/Lamp/lamp.tscn" id="9_vstlc"]
+[ext_resource type="PackedScene" uid="uid://v5bpdc5qesj" path="res://Entities/Player/Interaction/interaction_component.tscn" id="10_5e6f2"]
+[ext_resource type="PackedScene" uid="uid://c4co0j1phkse2" path="res://Scenes/room/lamp/room_lamp.tscn" id="10_a8mxe"]
+[ext_resource type="Script" uid="uid://r84iyq6tt0ht" path="res://Entities/Player/Interaction/light_interaction.gd" id="11_7h2ga"]
+
+[sub_resource type="Environment" id="Environment_duqkp"]
+background_mode = 1
+background_color = Color(0.10373961, 0.07992243, 0.3150417, 1)
+tonemap_mode = 2
+tonemap_exposure = 0.33
+tonemap_white = 16.0
+ssao_enabled = true
+ssao_radius = 4.0
+ssao_power = 1.2183785
+ssao_sharpness = 1.0
+ssao_light_affect = 1.0
+ssao_ao_channel_affect = 1.0
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_qsnwr"]
+size = Vector3(0.12591553, 0.21020508, 0.0345459)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcj4k"]
+size = Vector3(0.18658447, 0.23448181, 0.070739746)
+
+[node name="StartRoom" type="Node3D" unique_id=1664994486]
+
+[node name="SnowParticles" parent="." unique_id=487372938 instance=ExtResource("1_vtjtv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.378399, -4.8379498, -7.603469)
+visible = false
+
+[node name="frame" parent="." unique_id=479510896 instance=ExtResource("1_isrko")]
+transform = Transform3D(-0.2, 0, -1.7484556e-08, 0, 0.2, 0, 1.7484556e-08, 0, -0.2, -0.18682718, 1.5756272, -0.3165859)
+
+[node name="door" parent="." unique_id=1218642308 instance=ExtResource("1_hkybj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.241581, 0, -0.08586407)
+
+[node name="room" parent="." unique_id=1810602907 instance=ExtResource("2_0h4c5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007711053, -1.7881393e-07, 0.0025405884)
+
+[node name="PauseMenu" parent="." unique_id=1942602342 instance=ExtResource("1_0h4c5")]
+visible = false
+
+[node name="Player" parent="." unique_id=284166851 instance=ExtResource("1_puwco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73133075, 0.23141086, -0.50693935)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=188935256]
+environment = SubResource("Environment_duqkp")
+
+[node name="furniture" parent="." unique_id=1154381111 instance=ExtResource("7_vtjtv")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.9077037, 0, -0.567577)
+
+[node name="Lamp2" parent="." unique_id=1258117570 instance=ExtResource("9_vstlc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5222864, 1.0993003, -0.52504706)
+
+[node name="KeyRoom" parent="." unique_id=50145357 instance=ExtResource("9_a8mxe")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.6668173, 1.2520838, -0.78201234)
+
+[node name="Interruptor" type="StaticBody3D" parent="." unique_id=1528086046]
+transform = Transform3D(0.75, 0, 0, 0, 0.75000006, 0, 0, 0, 0.75000006, -0.66225505, 1.4380187, -1.6188909)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interruptor" unique_id=329002542]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 0.99999994, 0.8487576, -0.2683301, 2.0608277)
+mesh = SubResource("BoxMesh_qsnwr")
+skeleton = NodePath("../CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interruptor" unique_id=1704813014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80597323, -0.27958453, 2.0764828)
+shape = SubResource("BoxShape3D_rcj4k")
+
+[node name="InteractionComponent" parent="Interruptor" unique_id=881712920 node_paths=PackedStringArray("target_light", "emission_scene") instance=ExtResource("10_5e6f2")]
+script = ExtResource("11_7h2ga")
+can_interact = null
+is_functional = null
+target_light = NodePath("../../RoomLamp/RoomLight")
+emission_scene = NodePath("../../RoomLamp/Lamp")
+emission_on = 2.0
+emission_off = null
+hover_label = null
+click_label = null
+broken_label = null
+
+[node name="RoomLamp" parent="." unique_id=1310732763 instance=ExtResource("10_a8mxe")]
+unique_name_in_owner = true
+transform = Transform3D(0.75, 0, 0, 0, 0.75000006, 0, 0, 0, 0.75000006, -0.66225505, 1.4380187, -1.6188909)
+
+[node name="RoomLight" type="OmniLight3D" parent="RoomLamp" unique_id=1088769451]
+unique_name_in_owner = true
+transform = Transform3D(1.3333333, 1.4901161e-08, -1.4901161e-08, -2.9802322e-08, 1.3333334, 0, -2.6077032e-08, 0, 1.3333334, 0, 0, 0)
+light_color = Color(0.8843079, 0.8552687, 0.5224049, 1)
+light_energy = 3.0
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.01
+distance_fade_begin = 0.0
+distance_fade_shadow = 0.0
+distance_fade_length = 0.0
+
+[editable path="room"]
+[editable path="KeyRoom"]
+[editable path="RoomLamp"]

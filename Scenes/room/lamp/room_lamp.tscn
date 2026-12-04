@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c4co0j1phkse2"]
+
+[ext_resource type="PackedScene" uid="uid://bi5xpm0bj52qa" path="res://Scenes/room/lamp/lamp.glb" id="1_wdc48"]
+[ext_resource type="Shader" uid="uid://dn2wf012kfp64" path="res://Assets/Shaders/object_ps1_shader.gdshader" id="2_e3apn"]
+[ext_resource type="Texture2D" uid="uid://e4mm5imba3wb" path="res://Scenes/room/lamp_lampada.png" id="3_7mk60"]
+[ext_resource type="Texture2D" uid="uid://caitg2o5hagu6" path="res://Assets/Textures/Items/teste_wood_fancy_04.jpg" id="4_sk5l6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v1q7g"]
+render_priority = 0
+shader = ExtResource("2_e3apn")
+shader_parameter/u_jitter_resolution = 256.0
+shader_parameter/u_affine_intensity = 0.15
+shader_parameter/u_affine_z_bias = 0.0005
+shader_parameter/u_jitter_shadows = false
+shader_parameter/texture_albedo = ExtResource("3_7mk60")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/emission = Color(1.1339953, 1.1339953, 0.43127158, 1)
+shader_parameter/emission_energy = 16.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5e6f2"]
+render_priority = 0
+shader = ExtResource("2_e3apn")
+shader_parameter/u_jitter_resolution = 256.0
+shader_parameter/u_affine_intensity = 0.15
+shader_parameter/u_affine_z_bias = 0.0005
+shader_parameter/u_jitter_shadows = false
+shader_parameter/texture_albedo = ExtResource("4_sk5l6")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/normal_scale = 1.0
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/emission = Color(0, 0, 0, 1)
+shader_parameter/emission_energy = 1.0
+
+[node name="lamp" unique_id=1310732763 instance=ExtResource("1_wdc48")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+
+[node name="Lamp" parent="." index="0" unique_id=1719856407]
+transform = Transform3D(0.12019234, 0, 0, 0, 0.10817309, 0, 0, 0, 0.120192364, 0.13391933, 0.38364613, -0.31651843)
+cast_shadow = 0
+surface_material_override/0 = SubResource("ShaderMaterial_v1q7g")
+surface_material_override/1 = SubResource("ShaderMaterial_5e6f2")
